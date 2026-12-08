@@ -19,9 +19,21 @@ where
 
 #[test]
 fn hash_wrapper_uses_only_selected_field() {
-    let a = MyStruct { value: 10, group: 1, payload: 1 };
-    let b = MyStruct { value: 10, group: 2, payload: 999 };
-    let c = MyStruct { value: 20, group: 1, payload: 2 };
+    let a = MyStruct {
+        value: 10,
+        group: 1,
+        payload: 1,
+    };
+    let b = MyStruct {
+        value: 10,
+        group: 2,
+        payload: 999,
+    };
+    let c = MyStruct {
+        value: 20,
+        group: 1,
+        payload: 2,
+    };
 
     assert_eq!(a.hash_by_value(), b.hash_by_value());
     assert_ne!(a.hash_by_value(), c.hash_by_value());
@@ -32,9 +44,21 @@ fn hash_wrapper_uses_only_selected_field() {
 
 #[test]
 fn hash_wrappers_work_as_hash_map_keys() {
-    let a = MyStruct { value: 10, group: 1, payload: 1 };
-    let b = MyStruct { value: 10, group: 2, payload: 999 };
-    let c = MyStruct { value: 20, group: 1, payload: 2 };
+    let a = MyStruct {
+        value: 10,
+        group: 1,
+        payload: 1,
+    };
+    let b = MyStruct {
+        value: 10,
+        group: 2,
+        payload: 999,
+    };
+    let c = MyStruct {
+        value: 20,
+        group: 1,
+        payload: 2,
+    };
 
     let mut map = HashMap::new();
     map.insert(a.hash_by_value(), "A");

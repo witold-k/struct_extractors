@@ -21,4 +21,3 @@ pub enum E3 {
     V22,
     // V33, // ❌ compile-time error: `__BASE_ENTRIES_E1::V33` does not exist
 }
-

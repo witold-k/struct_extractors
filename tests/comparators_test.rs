@@ -23,8 +23,14 @@ fn sorts_generic_struct_by_each_marked_field() {
     ];
 
     values.sort_by(MyStruct::compare_value);
-    assert_eq!(values.iter().map(|x| x.value).collect::<Vec<_>>(), vec![1, 3, 5]);
+    assert_eq!(
+        values.iter().map(|x| x.value).collect::<Vec<_>>(),
+        vec![1, 3, 5]
+    );
 
     values.sort_by(MyStruct::compare_other);
-    assert_eq!(values.iter().map(|x| x.other).collect::<Vec<_>>(), vec![1, 2, 3]);
+    assert_eq!(
+        values.iter().map(|x| x.other).collect::<Vec<_>>(),
+        vec![1, 2, 3]
+    );
 }

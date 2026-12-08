@@ -3,13 +3,16 @@
 
 use proc_macro::TokenStream;
 use quote::{format_ident, quote};
-use syn::{parse_macro_input, ItemEnum, Path, punctuated::Punctuated, Token};
+use syn::{ItemEnum, Path, Token, parse_macro_input, punctuated::Punctuated};
 
 pub(crate) fn enum_iter_impl(attr: TokenStream, item: TokenStream) -> TokenStream {
     if !attr.is_empty() {
-        return syn::Error::new(proc_macro2::Span::call_site(), "enum_iter does not accept arguments")
-            .to_compile_error()
-            .into();
+        return syn::Error::new(
+            proc_macro2::Span::call_site(),
+            "enum_iter does not accept arguments",
+        )
+        .to_compile_error()
+        .into();
     }
 
     let input = parse_macro_input!(item as ItemEnum);
@@ -26,7 +29,11 @@ pub(crate) fn enum_iter_impl(attr: TokenStream, item: TokenStream) -> TokenStrea
         }
     }
 
-    let variants: Vec<_> = input.variants.iter().map(|variant| &variant.ident).collect();
+    let variants: Vec<_> = input
+        .variants
+        .iter()
+        .map(|variant| &variant.ident)
+        .collect();
     let count = variants.len();
     let (impl_generics, ty_generics, where_clause) = input.generics.split_for_impl();
 
@@ -49,10 +56,7 @@ pub(crate) fn enum_iter_impl(attr: TokenStream, item: TokenStream) -> TokenStrea
 pub(crate) fn base_entries_impl(_attr: TokenStream, item: TokenStream) -> TokenStream {
     let input = parse_macro_input!(item as ItemEnum);
     let enum_ident = &input.ident;
-    let module_ident = format_ident!(
-        "__base_entries_{}",
-        enum_ident.to_string().to_lowercase()
-    );
+    let module_ident = format_ident!("__base_entries_{}", enum_ident.to_string().to_lowercase());
     let variants = input.variants.iter().map(|variant| &variant.ident);
 
     quote! {
@@ -74,16 +78,17 @@ pub(crate) fn same_entries_impl(attr: TokenStream, item: TokenStream) -> TokenSt
         "__same_entries_check_{}",
         enum_ident.to_string().to_lowercase()
     );
-    let variants: Vec<_> = input.variants.iter().map(|variant| variant.ident.clone()).collect();
+    let variants: Vec<_> = input
+        .variants
+        .iter()
+        .map(|variant| variant.ident.clone())
+        .collect();
 
     let checks = bases.iter().flat_map(|base| {
         let base_ident = base
             .get_ident()
             .unwrap_or_else(|| panic!("expected enum identifier in #[same_entries(...)]"));
-        let base_module = format_ident!(
-            "__base_entries_{}",
-            base_ident.to_string().to_lowercase()
-        );
+        let base_module = format_ident!("__base_entries_{}", base_ident.to_string().to_lowercase());
 
         variants.iter().map(move |variant| {
             let check_fn = format_ident!(

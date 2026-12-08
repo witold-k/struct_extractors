@@ -62,7 +62,10 @@ fn comparison_sum_product_zero_and_one_work() {
     ];
 
     assert_eq!(values.iter().copied().sum::<FloatMetric<f64>>().value, 10.0);
-    assert_eq!(values.iter().copied().product::<FloatMetric<f64>>().value, 30.0);
+    assert_eq!(
+        values.iter().copied().product::<FloatMetric<f64>>().value,
+        30.0
+    );
     assert_eq!(FloatMetric::<f64>::zero().value, 0.0);
     assert_eq!(FloatMetric::<f64>::one().value, 1.0);
 }

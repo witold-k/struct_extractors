@@ -3,7 +3,7 @@
 
 use proc_macro::TokenStream;
 use quote::quote;
-use syn::{parse_macro_input, DeriveInput};
+use syn::{DeriveInput, parse_macro_input};
 
 pub(crate) fn access_impl(_args: TokenStream, input: TokenStream) -> TokenStream {
     input
@@ -43,8 +43,10 @@ pub(crate) fn extract_accessors_impl(_args: TokenStream, input: TokenStream) -> 
 
                         match ident.as_str() {
                             "get" => {
-                                let method_name =
-                                    syn::Ident::new(&format!("get_{}", field_ident), field_ident.span());
+                                let method_name = syn::Ident::new(
+                                    &format!("get_{}", field_ident),
+                                    field_ident.span(),
+                                );
                                 methods.extend(quote! {
                                     pub fn #method_name(&self) -> #ty
                                     where

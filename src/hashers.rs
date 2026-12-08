@@ -3,7 +3,7 @@
 
 use proc_macro::TokenStream;
 use quote::{format_ident, quote};
-use syn::{parse_macro_input, Data, DeriveInput, GenericParam};
+use syn::{Data, DeriveInput, GenericParam, parse_macro_input};
 
 pub(crate) fn extract_hash_impl(_args: TokenStream, input: TokenStream) -> TokenStream {
     input

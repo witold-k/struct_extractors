@@ -13,7 +13,10 @@ enum Color {
 
 #[test]
 fn iterates_in_declaration_order() {
-    assert_eq!(Color::iter().collect::<Vec<_>>(), vec![Color::Red, Color::Green, Color::Blue]);
+    assert_eq!(
+        Color::iter().collect::<Vec<_>>(),
+        vec![Color::Red, Color::Green, Color::Blue]
+    );
     assert_eq!(Color::VARIANTS, [Color::Red, Color::Green, Color::Blue]);
 }
 
@@ -64,7 +67,10 @@ enum NonCopy {
 
 #[test]
 fn iterates_without_a_copy_derive() {
-    assert_eq!(NonCopy::iter().collect::<Vec<_>>(), vec![NonCopy::First, NonCopy::Second]);
+    assert_eq!(
+        NonCopy::iter().collect::<Vec<_>>(),
+        vec![NonCopy::First, NonCopy::Second]
+    );
 }
 
 #[enum_iter]

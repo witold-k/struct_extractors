@@ -3,7 +3,7 @@
 
 use proc_macro::TokenStream;
 use quote::quote;
-use syn::{parse_macro_input, Data, DeriveInput, Fields, Ident, Type};
+use syn::{Data, DeriveInput, Fields, Ident, Type, parse_macro_input};
 
 fn add_bound(generics: &syn::Generics, predicate: syn::WherePredicate) -> syn::Generics {
     let mut generics = generics.clone();
@@ -65,28 +65,40 @@ pub(crate) fn extract_number_impl(args: TokenStream, input: TokenStream) -> Toke
     );
     let (div_impl_generics, _, div_where) = div_generics.split_for_impl();
 
-    let add_assign_generics =
-        add_bound(generics, syn::parse_quote!(#field_ty: ::std::ops::AddAssign));
+    let add_assign_generics = add_bound(
+        generics,
+        syn::parse_quote!(#field_ty: ::std::ops::AddAssign),
+    );
     let (add_assign_impl_generics, _, add_assign_where) = add_assign_generics.split_for_impl();
 
-    let sub_assign_generics =
-        add_bound(generics, syn::parse_quote!(#field_ty: ::std::ops::SubAssign));
+    let sub_assign_generics = add_bound(
+        generics,
+        syn::parse_quote!(#field_ty: ::std::ops::SubAssign),
+    );
     let (sub_assign_impl_generics, _, sub_assign_where) = sub_assign_generics.split_for_impl();
 
-    let mul_assign_generics =
-        add_bound(generics, syn::parse_quote!(#field_ty: ::std::ops::MulAssign));
+    let mul_assign_generics = add_bound(
+        generics,
+        syn::parse_quote!(#field_ty: ::std::ops::MulAssign),
+    );
     let (mul_assign_impl_generics, _, mul_assign_where) = mul_assign_generics.split_for_impl();
 
-    let div_assign_generics =
-        add_bound(generics, syn::parse_quote!(#field_ty: ::std::ops::DivAssign));
+    let div_assign_generics = add_bound(
+        generics,
+        syn::parse_quote!(#field_ty: ::std::ops::DivAssign),
+    );
     let (div_assign_impl_generics, _, div_assign_where) = div_assign_generics.split_for_impl();
 
-    let eq_generics =
-        add_bound(generics, syn::parse_quote!(#field_ty: ::std::cmp::PartialEq));
+    let eq_generics = add_bound(
+        generics,
+        syn::parse_quote!(#field_ty: ::std::cmp::PartialEq),
+    );
     let (eq_impl_generics, _, eq_where) = eq_generics.split_for_impl();
 
-    let ord_generics =
-        add_bound(generics, syn::parse_quote!(#field_ty: ::std::cmp::PartialOrd));
+    let ord_generics = add_bound(
+        generics,
+        syn::parse_quote!(#field_ty: ::std::cmp::PartialOrd),
+    );
     let (ord_impl_generics, _, ord_where) = ord_generics.split_for_impl();
 
     let sum_generics = add_bound(

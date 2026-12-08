@@ -7,7 +7,10 @@ edition = "2024"
 proc-macro = true
 
 [dependencies]
-num-traits = "0.2.19"
 syn = { version = "3", features = ["full"] }
 quote = "1"
 proc-macro2 = "1"
+
+[dev-dependencies]
+num-traits = "0.2.19"
+
